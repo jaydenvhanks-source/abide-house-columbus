@@ -8,3 +8,14 @@
 [build]
   publish = "."
   command = ""
+
+# The barbershop now has a real page at /barbershop/ (barbershop/index.html).
+# barbershop.html was a share lander that existed only to give ads a link with
+# its own preview image; the real page does that better and carries its own
+# Open Graph tags. The lander is gone, so this keeps the URL already handed out
+# for Google Ads and link-in-bio working.
+[[redirects]]
+  from = "/barbershop.html"
+  to = "/barbershop/"
+  status = 301
+  force = true
