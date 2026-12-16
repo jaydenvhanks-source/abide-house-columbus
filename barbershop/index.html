@@ -231,7 +231,7 @@ nav ul a:hover{color:var(--gold2)}
 .reel.scroll figure{flex:0 0 calc((100% - 48px)/5);scroll-snap-align:start}
 .reel.four{grid-template-columns:repeat(4,calc((100% - 48px)/5));justify-content:center}
 .reel figure{cursor:zoom-in}
-.reel figure::after{content:"⤢";position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:14px;opacity:.85;pointer-events:none}
+
 .lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
 .lb.open{display:flex}
 .lb .stage{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
@@ -284,9 +284,9 @@ nav ul a:hover{color:var(--gold2)}
       <p class="sub">Fresh out of Aiden's chair</p>
       <div class="reel four">
         <figure><img loading="lazy" src="img/work/fade1.jpg" alt="Curly top with a low taper fade and beard line-up" style="object-position:40% center"></figure>
-        <figure><video src="img/work/cut2.mp4" poster="img/work/cut2.jpg" muted loop playsinline preload="metadata" aria-label="Textured cut, back view"></video></figure>
-        <figure><video src="img/work/cut3.mp4" poster="img/work/cut3.jpg" muted loop playsinline preload="metadata" aria-label="Skin fade with short top"></video></figure>
-        <figure><video src="img/work/cut4.mp4" poster="img/work/cut4.jpg" muted loop playsinline preload="metadata" aria-label="Taper with longer top"></video></figure>
+        <figure><video src="img/work/cut2.mp4" poster="img/work/cut2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Textured cut, back view"></video></figure>
+        <figure><video src="img/work/cut3.mp4" poster="img/work/cut3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Skin fade with short top"></video></figure>
+        <figure><video src="img/work/cut4.mp4" poster="img/work/cut4.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Taper with longer top"></video></figure>
       </div>
     </div>
   </div>
@@ -320,11 +320,11 @@ nav ul a:hover{color:var(--gold2)}
       <p class="sub">Fresh out of David's chair</p>
       <div class="reel scroll" id="dreel" tabindex="0" aria-label="David's recent work, scroll sideways">
         <figure><img loading="lazy" src="img/work/d-photo.jpg" alt="High skin fade with textured top and full beard" style="object-position:45% center"></figure>
-        <figure><video src="img/work/d1.mp4" poster="img/work/d1.jpg" muted loop playsinline preload="metadata" aria-label="Drop fade with cropped top"></video></figure>
-        <figure><video src="img/work/d2.mp4" poster="img/work/d2.jpg" muted loop playsinline preload="metadata" aria-label="Burst fade mullet with curls"></video></figure>
-        <figure><video src="img/work/d3.mp4" poster="img/work/d3.jpg" muted loop playsinline preload="metadata" aria-label="Low fade with textured top"></video></figure>
-        <figure><video src="img/work/d4.mp4" poster="img/work/d4.jpg" muted loop playsinline preload="metadata" aria-label="Curly taper with beard"></video></figure>
-        <figure><video src="img/work/d5.mp4" poster="img/work/d5.jpg" muted loop playsinline preload="metadata" aria-label="Mid skin fade"></video></figure>
+        <figure><video src="img/work/d1.mp4" poster="img/work/d1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Drop fade with cropped top"></video></figure>
+        <figure><video src="img/work/d2.mp4" poster="img/work/d2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Burst fade mullet with curls"></video></figure>
+        <figure><video src="img/work/d3.mp4" poster="img/work/d3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Low fade with textured top"></video></figure>
+        <figure><video src="img/work/d4.mp4" poster="img/work/d4.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Curly taper with beard"></video></figure>
+        <figure><video src="img/work/d5.mp4" poster="img/work/d5.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Mid skin fade"></video></figure>
         <figure><img loading="lazy" src="img/work/d-photo2.jpg" alt="Low taper fade with hard part and trimmed beard" style="object-position:50% center"></figure>
         <figure><img loading="lazy" src="img/work/d-photo3.jpg" alt="David checking a fresh crop and drop fade" style="object-position:40% center"></figure>
       </div>
@@ -690,6 +690,27 @@ document.getElementById('form').addEventListener('submit',e=>{
     .catch(()=>{note.textContent='That did not send. Please call or text (380) 254-9300.';});
 });
 }
+
+/* Portfolio videos autoplay muted. Only the ones on screen actually play:
+   eight decoding at once is rough on a phone. Anyone who has asked for
+   reduced motion gets the poster stills instead. */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.reel video'));
+  if(!vids.length)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    vids.forEach(function(v){v.removeAttribute('autoplay');v.pause();});
+    return;
+  }
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+      else{v.pause();}
+    });
+  },{threshold:0.25});
+  vids.forEach(function(v){io.observe(v);});
+})();
 </script>
 </body>
 </html>
