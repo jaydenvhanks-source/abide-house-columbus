@@ -163,10 +163,11 @@
   .team-card.card-a{grid-area:card-a}
   .team-card.card-b{grid-area:card-b}
   .team-card-photo{height:280px;position:relative;background:linear-gradient(160deg,#cdb79a,#8a6d42)}
-  /* The barbershop card shows the crest rather than a photo, so it sits on the
-     card's own background at its real proportions instead of being cropped. */
-  .team-card-photo.crest{background-color:var(--cream);background-size:auto 68%;
-    background-repeat:no-repeat;background-position:center;border-bottom:1px solid var(--line)}
+  /* The barbershop card shows the crest rather than a photo. Gold on the dark
+     ground matches Crowned With Glory's own page and gives the card weight
+     next to the salon's photo; the ink-on-cream version read as a blank box. */
+  .team-card-photo.crest{background-color:var(--dark);background-size:auto 68%;
+    background-repeat:no-repeat;background-position:center}
   .team-card-label{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
   .team-card-label h3{font-size:25px;font-weight:600;margin-top:4px}
   .team-card .chevron{color:var(--gold);transition:transform .3s;flex:none}
@@ -456,7 +457,7 @@
         </div>
       </button>
       <a class="team-card card-b" href="/barbershop/">
-        <div class="team-card-photo crest" style="background-image:url('Pictures/web/crowned-with-glory-logo.png')"></div>
+        <div class="team-card-photo crest" style="background-image:url('barbershop/img/logo-cwg-gold.png')"></div>
         <div class="team-card-label">
           <div>
             <span class="eyebrow">Barbershop</span>
