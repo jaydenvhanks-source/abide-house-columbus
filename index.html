@@ -152,7 +152,9 @@
   .member.coming .photo .mono{color:var(--taupe);font-size:20px;letter-spacing:.1em;font-style:normal;font-family:var(--body);text-transform:uppercase;font-weight:600}
 
   /* team groups (salon / barbershop) */
-  .team-selectors{display:grid;grid-template-columns:1fr;row-gap:0;grid-template-areas:"card-a" "content-a" "card-b" "content-b"}
+  /* The salon card expands in place; the barbershop card is a link straight
+     to /barbershop/, so there is no content-b row. */
+  .team-selectors{display:grid;grid-template-columns:1fr;row-gap:0;grid-template-areas:"card-a" "content-a" "card-b"}
   .team-card{position:relative;border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--cream);padding:0;text-align:left;display:flex;flex-direction:column;font-family:inherit;color:var(--ink);-webkit-appearance:none;appearance:none;transition:box-shadow .25s,border-color .25s;margin-bottom:24px}
   .team-card:hover{box-shadow:0 18px 40px -28px rgba(42,37,33,.45);border-color:var(--gold-soft)}
   .team-card.open{border-color:var(--gold-soft)}
@@ -161,6 +163,10 @@
   .team-card.card-a{grid-area:card-a}
   .team-card.card-b{grid-area:card-b}
   .team-card-photo{height:280px;position:relative;background:linear-gradient(160deg,#cdb79a,#8a6d42)}
+  /* The barbershop card shows the crest rather than a photo, so it sits on the
+     card's own background at its real proportions instead of being cropped. */
+  .team-card-photo.crest{background-color:var(--cream);background-size:auto 68%;
+    background-repeat:no-repeat;background-position:center;border-bottom:1px solid var(--line)}
   .team-card-label{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
   .team-card-label h3{font-size:25px;font-weight:600;margin-top:4px}
   .team-card .chevron{color:var(--gold);transition:transform .3s;flex:none}
@@ -203,7 +209,7 @@
   .member .photo.shelby{background-image:url('Pictures/web/shelby-card.jpg');background-size:cover;background-position:center top}
 
   @media(min-width:781px){
-    .team-selectors{grid-template-columns:1fr 1fr;column-gap:24px;grid-template-areas:"card-a card-b" "content-a content-a" "content-b content-b"}
+    .team-selectors{grid-template-columns:1fr 1fr;column-gap:24px;grid-template-areas:"card-a card-b" "content-a content-a"}
   }
   @media(max-width:780px){
     .team-card-photo{height:220px}
@@ -449,17 +455,17 @@
           <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
       </button>
-      <button class="team-card card-b" onclick="toggleTeamGroup('barbershop',this)" aria-expanded="false" aria-controls="team-barbershop">
-        <div class="team-card-photo" style="background-image:url('Pictures/web/CWG Barber Charis.jpg');background-size:cover;background-position:center"></div>
+      <a class="team-card card-b" href="/barbershop/">
+        <div class="team-card-photo crest" style="background-image:url('Pictures/web/crowned-with-glory-logo.png')"></div>
         <div class="team-card-label">
           <div>
             <span class="eyebrow">Barbershop</span>
             <h3>Crowned With Glory Barbershop</h3>
-            <span class="hint">Tap to meet the barbers</span>
+            <span class="hint">Visit the barbershop</span>
           </div>
-          <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </div>
-      </button>
+      </a>
 
     <div class="team-content" id="team-salon">
       <div class="team-content-inner">
@@ -512,41 +518,6 @@
               <div class="contact"><a class="ico" href="https://www.instagram.com/braelynrebeccabeauty" aria-label="Braelyn on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a><a class="ico" href="https://www.facebook.com/braelynrebeccabeauty" aria-label="Braelyn on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="ico" href="https://www.tiktok.com/@braelynrebeccabeauty" aria-label="Braelyn on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M12 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M12 3c.5 2.8 2.7 5 5.5 5"/></svg></a><a href="https://www.instagram.com/braelynrebeccabeauty">@braelynrebeccabeauty</a></div>
               <a class="btn btn-gold btn-sm" href="https://braelynrebeccabeauty.glossgenius.com/">Book with Braelyn</a>
               <a class="profile-link" href="#team" onclick="openProfile('braelyn');return false;">View profile &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="team-content" id="team-barbershop">
-      <div class="team-content-inner">
-        <a class="brand-crest-link" href="/barbershop/" aria-label="Visit the Crowned With Glory Barbershop page">
-          <img class="brand-crest" src="Pictures/web/crowned-with-glory-logo.png" width="600" height="608" alt="Crowned With Glory Barbershop" loading="lazy">
-        </a>
-        <a class="brand-crest-cta" href="/barbershop/">Visit the barbershop &rarr;</a>
-        <div class="team">
-          <div class="member">
-            <div class="photo" style="background-image:url('Pictures/web/aiden-portrait.jpg');background-size:cover;background-position:center 20%"></div>
-            <div class="body">
-              <h3>Aiden</h3>
-              <div class="role">Barber</div>
-              <div class="sub">Crowned With Glory Barbershop</div>
-              <p>Dedicated to serving with purpose. A barber at Crowned With Glory Barbershop.</p>
-              <div class="contact"><a href="https://www.instagram.com/crownedwithglorybarbershop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@crownedwithglorybarbershop</a> · <a href="tel:+16145935720"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(614) 593-5720</a></div>
-              <a class="btn btn-gold btn-sm" href="https://aiden-guerrero.square.site/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&utm_id=97760_v0_s00_e0_tv3">Book with Aiden</a>
-              <a class="profile-link" href="#team" onclick="openProfile('aiden');return false;">View profile &rarr;</a>
-            </div>
-          </div>
-          <div class="member">
-            <div class="photo" style="background-image:url('Pictures/web/david-portrait.jpg');background-size:cover;background-position:center 20%"></div>
-            <div class="body">
-              <h3>David</h3>
-              <div class="role">Barber</div>
-              <div class="sub">David Blends Hair Studio</div>
-              <p>Cuts, fades, and line designs at Crowned With Glory Barbershop.</p>
-              <div class="contact"><a href="https://www.instagram.com/david.blends_/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@david.blends_</a> · <a href="tel:+16147900714"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(614) 790-0714</a></div>
-              <a class="btn btn-gold btn-sm" href="https://david-blends.square.site/">Book with David</a>
-              <a class="profile-link" href="#team" onclick="openProfile('david');return false;">View profile &rarr;</a>
             </div>
           </div>
         </div>
@@ -799,74 +770,6 @@
   </div>
 </div>
 
-<div class="profile-overlay" id="profile-david">
-  <div class="po-inner">
-    <button class="po-close" onclick="closeProfile()">&larr; Back to Our Artists</button>
-    <div class="po-hero">
-      <div class="po-info">
-        <h2>David</h2>
-        <div class="role">Barber</div>
-        <div class="sub">David Blends Hair Studio &middot; Crowned With Glory Barbershop</div>
-        <p class="bio">Cuts, fades, and line designs. Barbering at Crowned With Glory Barbershop inside Abide House Columbus.</p>
-        <div class="cta">
-          <a class="btn btn-gold" href="https://david-blends.square.site/">View Services &amp; Book</a>
-          <a class="btn btn-outline" href="tel:+16147900714">Call or Text</a>
-        </div>
-        <div class="po-contact" style="margin-top:14px;font-size:13px"><a href="https://www.instagram.com/david.blends_/" style="color:var(--gold);font-weight:600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@david.blends_</a></div>
-      </div>
-      <div class="po-photo" style="background-image:url('Pictures/web/david-portrait.jpg');background-size:cover;background-position:center 20%"></div>
-    </div>
-    <div class="po-about">
-      <div>
-        <span class="eyebrow">About David</span>
-        <h3 style="margin-top:10px">Clean lines, sharp <em>blends</em>.</h3>
-        <p>David brings his chair to Crowned With Glory Barbershop, working in cuts, fades, and the line designs his clients know him for.</p>
-      </div>
-      <div>
-        <span class="eyebrow">Specialties</span>
-        <ul class="po-spec" style="margin-top:12px">
-          <li>Cuts &amp; Fades</li>
-          <li>Line Designs</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="profile-overlay" id="profile-aiden">
-  <div class="po-inner">
-    <button class="po-close" onclick="closeProfile()">&larr; Back to Our Artists</button>
-    <div class="po-hero">
-      <div class="po-info">
-        <h2>Aiden</h2>
-        <div class="role">Barber</div>
-        <div class="sub">Crowned With Glory Barbershop</div>
-        <p class="bio">Hoping to dedicate his service to the Lord, Aiden is a barber at Crowned With Glory Barbershop, bringing faith, craft, and community together under one roof at Abide House Columbus.</p>
-        <div class="cta">
-          <a class="btn btn-gold" href="https://aiden-guerrero.square.site/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&utm_id=97760_v0_s00_e0_tv3">View Services &amp; Book</a>
-          <a class="btn btn-outline" href="tel:+16145935720">Call or Text</a>
-        </div>
-        <div class="po-contact" style="margin-top:14px;font-size:13px"><a href="https://www.instagram.com/crownedwithglorybarbershop" style="color:var(--gold);font-weight:600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@crownedwithglorybarbershop</a></div>
-      </div>
-      <div class="po-photo" style="background-image:url('Pictures/web/aiden-portrait.jpg');background-size:cover;background-position:center 20%"></div>
-    </div>
-    <div class="po-about">
-      <div>
-        <span class="eyebrow">About Aiden</span>
-        <h3 style="margin-top:10px">Service with <em>purpose</em>.</h3>
-        <p>Aiden approaches every cut as an act of service, to his clients, his community, and his faith. Crowned With Glory Barbershop is his calling, and he brings that dedication to every chair.</p>
-      </div>
-      <div>
-        <span class="eyebrow">Specialties</span>
-        <ul class="po-spec" style="margin-top:12px">
-          <li>Cuts &amp; Fades</li>
-          <li>Beard Grooming &amp; Lining</li>
-          <li>Classic &amp; Modern Styles</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
 <script>
 function toggleNav(){var n=document.getElementById('mobile-nav');n.classList.toggle('open');document.body.style.overflow=n.classList.contains('open')?'hidden':'';}
 
@@ -907,18 +810,18 @@ function openProfile(id){var el=document.getElementById('profile-'+id);if(el){el
 function closeProfile(){var o=document.querySelectorAll('.profile-overlay.open');for(var i=0;i<o.length;i++){o[i].classList.remove('open');}document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeProfile();var n=document.getElementById('mobile-nav');n.classList.remove('open');document.body.style.overflow='';}});
 
-/* Deep links for ads and link-in-bio. Both groups start collapsed, so a plain
-   #team link drops someone on two closed cards. These open the right one and
-   scroll to it:
-     abidehousecolumbus.com/#barbershop  -> Crowned With Glory, expanded
-     abidehousecolumbus.com/#salon       -> The Abide House Salon, expanded
-   #barbers and #stylists are accepted as aliases. */
+/* Deep links for ads and link-in-bio.
+     /#salon       -> The Abide House Salon, expanded (#stylists is an alias)
+     /#barbershop  -> sent on to /barbershop/, the barbershop's own page
+   The salon card still expands in place, so its hash opens it. The barbershop
+   no longer has a section here, so its hash forwards rather than dead-ending.
+   Keeping these working matters: both were handed out for ads. */
 function openTeamFromHash(){
-  var map={'#barbershop':'barbershop','#barbers':'barbershop','#salon':'salon','#stylists':'salon'};
-  var id=map[(window.location.hash||'').toLowerCase()];
-  if(!id)return;
-  var content=document.getElementById('team-'+id);
-  var card=document.querySelector('.team-card.card-'+(id==='salon'?'a':'b'));
+  var h=(window.location.hash||'').toLowerCase();
+  if(h==='#barbershop'||h==='#barbers'){window.location.replace('/barbershop/');return;}
+  if(h!=='#salon'&&h!=='#stylists')return;
+  var content=document.getElementById('team-salon');
+  var card=document.querySelector('.team-card.card-a');
   if(!content||!card)return;
   if(!content.classList.contains('open')){
     card.classList.add('open');
