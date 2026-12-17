@@ -691,9 +691,15 @@ document.getElementById('form').addEventListener('submit',e=>{
 });
 }
 
-/* Portfolio videos autoplay muted. Only the ones on screen actually play:
-   eight decoding at once is rough on a phone. Anyone who has asked for
-   reduced motion gets the poster stills instead. */
+/* Portfolio videos autoplay muted. Only the ones on or near the screen play:
+   eight decoding at once is rough on a phone. rootMargin starts them well
+   before they scroll in, so they are already running when you arrive.
+
+   iOS refuses autoplay outright in Low Power Mode and rejects the play()
+   promise. When that happens we retry on the first tap or key press, because
+   a play() inside a user gesture is permitted even then.
+
+   Anyone whose system asks for reduced motion keeps the poster stills. */
 (function(){
   var vids=[].slice.call(document.querySelectorAll('.reel video'));
   if(!vids.length)return;
@@ -701,15 +707,25 @@ document.getElementById('form').addEventListener('submit',e=>{
     vids.forEach(function(v){v.removeAttribute('autoplay');v.pause();});
     return;
   }
-  if(!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      var v=e.target;
-      if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
-      else{v.pause();}
-    });
-  },{threshold:0.25});
-  vids.forEach(function(v){io.observe(v);});
+  function tryPlay(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+  function near(v){var b=v.getBoundingClientRect();
+    return b.top<window.innerHeight+400&&b.bottom>-400;}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){tryPlay(e.target);}else{e.target.pause();}
+      });
+    },{threshold:0.01,rootMargin:'400px 0px'});
+    vids.forEach(function(v){io.observe(v);});
+  }else{
+    vids.forEach(tryPlay);
+  }
+  function unlock(){
+    vids.forEach(function(v){if(v.paused&&near(v))tryPlay(v);});
+  }
+  ['touchstart','pointerdown','keydown'].forEach(function(ev){
+    window.addEventListener(ev,unlock,{passive:true});
+  });
 })();
 </script>
 </body>
