@@ -4,8 +4,8 @@ Website for Abide House Columbus, a faith-based hair salon and barbershop in
 German Village, Columbus OH. Two businesses under one roof: **The Abide House
 Salon** and **Crowned With Glory Barbershop**.
 
-Plain HTML and CSS. No build step, no framework, no dependencies. Everything is
-in two files with inline `<style>` blocks.
+Plain HTML and CSS. No build step, no framework, no dependencies. Each page is
+self-contained, with its own inline `<style>` and `<script>` blocks.
 
 **Deploying:** commit to `main` and push. Netlify publishes automatically in
 about 30 seconds. There's nothing to build or run. If a change goes wrong, it
@@ -20,27 +20,69 @@ commit.
 | --- | --- |
 | `index.html` | Homepage: hero, Our Artists, Our Home galleries, Visit |
 | `about.html` | The story, three co-founder cards, two scripture passages |
-| `Pictures/web/` | Every image the site loads |
-| `barbershop.html` | Share lander: Crowned With Glory preview, sends you to `/#barbershop` |
+| `barbershop/index.html` | Crowned With Glory's own page. Written by Aiden, see below |
+| `links/index.html` | QR landing page for the barbershop. Written by Aiden |
 | `salon.html` | Share lander: Abide House Salon preview, sends you to `/#salon` |
+| `Pictures/web/` | Every image the homepage and about page load |
+| `netlify.toml` | Publish config, plus the `/barbershop.html` to `/barbershop/` redirect |
 
-## The two share landers
+## The salon share lander
 
-`barbershop.html` and `salon.html` carry almost no content on purpose. They
-exist so a link posted to Instagram, Google Ads or a text message previews with
-that business's logo rather than the homepage photo.
+`salon.html` carries almost no content on purpose. It exists so a link posted
+to Instagram, Google Ads or a text message previews with the salon's logo
+rather than the homepage photo.
 
-They are needed because **a `#hash` is never sent to the server**. A scraper
-fetching `/#barbershop` receives the homepage HTML and therefore the homepage's
+It is needed because **a `#hash` is never sent to the server**. A scraper
+fetching `/#salon` receives the homepage HTML and therefore the homepage's
 `og:image`. Only a real path can carry its own preview.
 
-Each redirects with `window.location.replace` and **no meta refresh**. That is
+It redirects with `window.location.replace` and **no meta refresh**. That is
 deliberate: some link scrapers follow a meta refresh, land on the homepage, and
 use its preview image instead, which defeats the whole point. The visible logo
 and link are the fallback for anyone without JavaScript.
 
-The homepage's own `openTeamFromHash` handles the rest, opening the matching
-group once the redirect lands.
+There was a matching `barbershop.html` once. It is gone. The barbershop has a
+real page at `/barbershop/` now, which carries its own preview tags and needs
+no lander. `netlify.toml` 301s the old path there so links already handed out
+keep working. **Do not recreate `barbershop.html`** — a file and a directory of
+the same name collide, and the file wins.
+
+The homepage's `openTeamFromHash` opens the salon group once the redirect
+lands. It also answers `#barbershop` and `#barbers` by forwarding to
+`/barbershop/`, because both were handed out for ads before that page existed.
+
+## The barbershop pages are Aiden's
+
+`barbershop/` and `links/` were written by Aiden and delivered as finished
+files. Keep edits there surgical, and expect him to send replacements rather
+than patches. What has been changed from what he sent:
+
+- the contact form wired to Netlify Forms (`data-netlify`, a hidden
+  `form-name` input, a honeypot). **Netlify parses forms at deploy time**, so
+  turning on form detection only takes effect on the *next* deploy.
+- the crest linking back to this site, and "Barber" as David's title
+- the portfolio videos, below
+
+### The portfolio videos autoplay for everyone
+
+The eight `.reel` videos carry `autoplay muted loop playsinline`. An
+IntersectionObserver plays only what is on or near the screen, with a 400px
+`rootMargin` so they are already running on arrival. Eight simultaneous decodes
+is rough on a phone, which is why they are not simply all left playing.
+
+Two deliberate choices:
+
+- **`prefers-reduced-motion` is not honoured for these.** They are short,
+  silent loops and they are the substance of the section, not decoration. The
+  owner asked for them to play for everyone. Aiden's own reduced-motion
+  handling for CSS animations is separate and should stay.
+- **The first tap retries any blocked video.** iOS refuses autoplay outright in
+  Low Power Mode and rejects the `play()` promise. A `play()` inside a user
+  gesture is permitted even then, so a `touchstart`/`pointerdown`/`keydown`
+  listener retries. Without it those visitors get a play button on every tile.
+
+No site can force autoplay past a browser that refuses it, and Low Power Mode
+switches itself on at 20% battery. Don't promise anyone that it always plays.
 
 ## Images: read this before adding any
 
@@ -141,8 +183,17 @@ Booking links are per-artist and point to their own external systems
 - The **map iframe** starts at `opacity:0` and fades in via its `onload`
   handler, with `preconnect` hints in `<head>`. This was to fix a slow, jarring
   pop-in on mobile.
-- **Team cards are `<button>` elements** with an explicit `color`. Without it,
-  mobile Safari renders the team names in default link blue.
+- **The salon team card is a `<button>`, the barbershop card is an `<a>`.** Both
+  carry an explicit `color` — without it, mobile Safari renders the names in
+  default link blue. The salon card expands its roster in place. The barbershop
+  card does not expand at all: it links straight to `/barbershop/`, which is
+  what Aiden asked for, and shows the gold crest (`barbershop/img/
+  logo-cwg-gold.png`) on the dark ground rather than a photo. The ink-on-cream
+  crest read as a blank white box beside the salon's photo.
+- **There is no barbershop dropdown on the homepage**, and no Aiden or David
+  profile overlay. Both barbers are covered in full on their own page. Those
+  blocks were removed when the card became a link; don't reinstate them without
+  asking, because it means the homepage names the barbers in two places.
 
 ## After making changes
 
@@ -151,12 +202,26 @@ a silently broken image rather than an error:
 
 ```bash
 for h in index.html about.html; do
-  grep -oP "Pictures/[^')\"]+" "$h" | sort -u | while IFS= read -r r; do
+  grep -oP "(?<=url\(')[^']+|(?<=src=\")(?!http)[^\"]+" "$h" | sort -u |
+  while IFS= read -r r; do
     [ -f "$r" ] || echo "MISSING [$h]: $r"
   done
 done
 ```
 
-Both files carry Open Graph tags with **absolute** URLs pointing at
-`abidehousecolumbus.com`, plus a 1200x630 `social-preview.jpg`. If the domain
-ever changes, those need updating or link previews break.
+Match on `url('` and `src="` rather than on the string `Pictures/`. The
+homepage now loads one image from outside that folder (the gold crest), and a
+bare path match also picks up `/barbershop/` inside comments and reports it as
+missing.
+
+**`barbershop/index.html` has three separate `<script>` blocks.** A
+find-and-replace on `</script>` hits all three and silently triples whatever
+you are appending. Target the last one, and check afterwards:
+
+```bash
+grep -c '</script>' barbershop/index.html   # expect 3
+```
+
+The homepage and about page carry Open Graph tags with **absolute** URLs
+pointing at `abidehousecolumbus.com`, plus a 1200x630 `social-preview.jpg`. If
+the domain ever changes, those need updating or link previews break.
