@@ -523,8 +523,8 @@ form button:hover{background:#fff;color:var(--ink)}
     <div>
       <span class="script">Questions?</span>
       <h2>Get in touch</h2>
-      <p>Not sure which service you need, or booking for a group? Call or text the shop at <a href="tel:+13802549300"><b>(380) 254-9300</b></a>, or send us a note.</p>
-      <div class="qa"><a class="btn" href="tel:+13802549300">Call the shop</a><a class="btn" href="sms:+13802549300">Text the shop</a></div>
+      <p>Not sure which service you need, or booking for a group? Call the shop at <a href="tel:+13802549300"><b>(380) 254-9300</b></a>, or send us a note.</p>
+      <div class="qa"><a class="btn" href="tel:+13802549300">Call the shop</a></div>
       <p class="bk">Booking info: call or text <a href="tel:+16145935720">(614) 593-5720</a></p>
       <div class="qa"><a class="btn gold" href="tel:+16145935720">Call (614) 593-5720</a><a class="btn" href="sms:+16145935720">Text (614) 593-5720</a></div>
       <form id="form" name="barbershop-contact" method="POST" data-netlify="true" netlify-honeypot="company">
@@ -694,8 +694,8 @@ document.getElementById('form').addEventListener('submit',e=>{
   const f=e.target,note=document.getElementById('note');
   note.textContent='Sending...';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-    .then(r=>{if(!r.ok)throw new Error(r.status);f.reset();note.textContent='Thanks, we got it. We will be in touch soon. In a hurry? Call or text (380) 254-9300.';})
-    .catch(()=>{note.textContent='That did not send. Please call or text (380) 254-9300.';});
+    .then(r=>{if(!r.ok)throw new Error(r.status);f.reset();note.textContent='Thanks, we got it. We will be in touch soon. In a hurry? Call (380) 254-9300.';})
+    .catch(()=>{note.textContent='That did not send. Please call (380) 254-9300.';});
 });
 }
 
