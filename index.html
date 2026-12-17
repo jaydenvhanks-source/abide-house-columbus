@@ -356,10 +356,8 @@
   @media(max-width:600px){.po-reviews{grid-template-columns:1fr}}
 
   /* === PHOTO-OVERLAY HERO ===
-     When you have the exterior photo, replace the background line with:
-       background-image:url('exterior.jpg');
-       background-color:#2a2521;
-  */
+     Desktop uses the wide crop; the media query further down swaps in a
+     portrait crop on phones. background-color shows while the image loads. */
   .hero{position:relative;padding:0;min-height:88vh;display:flex;
     align-items:center;overflow:hidden;
     background-image:url('Pictures/web/Hero.jpg');
