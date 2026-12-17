@@ -699,14 +699,12 @@ document.getElementById('form').addEventListener('submit',e=>{
    promise. When that happens we retry on the first tap or key press, because
    a play() inside a user gesture is permitted even then.
 
-   Anyone whose system asks for reduced motion keeps the poster stills. */
+   Reduced motion is deliberately not honoured here. These are short, silent
+   loops and they are the substance of the section, not decoration; Aiden
+   asked for them to play for everyone. */
 (function(){
   var vids=[].slice.call(document.querySelectorAll('.reel video'));
   if(!vids.length)return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    vids.forEach(function(v){v.removeAttribute('autoplay');v.pause();});
-    return;
-  }
   function tryPlay(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
   function near(v){var b=v.getBoundingClientRect();
     return b.top<window.innerHeight+400&&b.bottom>-400;}
