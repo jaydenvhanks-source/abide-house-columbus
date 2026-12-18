@@ -428,6 +428,32 @@
   .team-card{box-shadow:0 18px 40px -30px rgba(42,37,33,.45)}
   .house-group{margin-top:8px}
   .house-group-label{margin-bottom:22px}
+
+  /* ===== aesthetic max ===== */
+  :root{--ease:cubic-bezier(.2,.7,.3,1)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .arch-orn{display:block;margin:0 auto 12px;color:var(--gold-soft)}
+  .house-head .arch-orn{margin-left:0}
+  /* scroll-in reveal, only when JS is running */
+  html.rv-on .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  html.rv-on .rv.in{opacity:1;transform:none}
+  html.rv-on .rv-d1{transition-delay:.08s}html.rv-on .rv-d2{transition-delay:.16s}html.rv-on .rv-d3{transition-delay:.24s}html.rv-on .rv-d4{transition-delay:.32s}
+  /* faith strip fades at the edges */
+  .faith-band{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+  /* visit card */
+  .visit-info .row{transition:padding-left .3s var(--ease)}
+  .visit-info .row:hover{padding-left:6px}
+  @media (prefers-reduced-motion:reduce){html.rv-on .rv{opacity:1;transform:none;transition:none}}
+  /* hero: slow cinematic drift and a scroll cue */
+  .hero-drift{position:absolute;inset:-4%;background:inherit;background-size:cover;background-position:center;animation:drift 26s ease-in-out infinite alternate;z-index:0}
+  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-1%)}}
+  .hero-overlay{z-index:0}
+  .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.75);font-size:10px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none}
+  .scroll-cue i{display:block;width:1px;height:38px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));animation:cue 2.2s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media (max-width:700px){.scroll-cue{display:none}}
+  @media (prefers-reduced-motion:reduce){.hero-drift,.scroll-cue i{animation:none}}
 </style>
 </head>
 <body>
@@ -461,6 +487,7 @@
 
 <a id="top"></a>
 <section class="hero">
+  <div class="hero-drift" aria-hidden="true"></div>
   <div class="hero-overlay"></div>
   <div class="wrap">
     <div class="hero-top">
@@ -473,11 +500,12 @@
       </div>
     </div>
   </div>
+  <a class="scroll-cue" href="#team" aria-label="Scroll to Our Artists">Scroll<i></i></a>
 </section>
 
 <section class="team-sec pad" id="team">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head"><svg class="arch-orn" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M1.5 25V11a9.5 9.5 0 0 1 19 0v14" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M7 19.5l8-11" stroke="currentColor" stroke-width="1"/></svg>
       <h2>Our <em>Artists</em></h2>
       <p>One house, two crafts. Each artist keeps their own calendar and specialties. Choose your artist to view their profile and book.</p>
     </div>
@@ -567,7 +595,7 @@
 
 <div class="house" id="house">
   <div class="wrap">
-    <div class="house-head">
+    <div class="house-head"><svg class="arch-orn" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M1.5 25V11a9.5 9.5 0 0 1 19 0v14" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M7 19.5l8-11" stroke="currentColor" stroke-width="1"/></svg>
       <h2>A place to <em>abide</em>.</h2>
       <p>Tucked into historic German Village, Abide House Columbus was made to feel less like an appointment and more like a gathering. A place where you always feel welcome.</p>
     </div>
@@ -867,6 +895,17 @@ function openTeamFromHash(){
 }
 window.addEventListener('DOMContentLoaded',openTeamFromHash);
 window.addEventListener('hashchange',openTeamFromHash);
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('rv-on');
+  var sel=['.sec-head','.house-head','.house-group','.team-card','.visit-info','.visit-map','.story .card','.story-card','.verse blockquote','.verse'];
+  var els=[];sel.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(els.indexOf(e)<0&&!e.closest('.rv')){els.push(e)}})});
+  els.forEach(function(e,i){e.classList.add('rv');var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;if(sib>0&&sib<5)e.classList.add('rv-d'+sib)});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>

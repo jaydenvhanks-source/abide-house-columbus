@@ -152,6 +152,23 @@
   .book-bar .btn{gap:.4em;padding:7px 20px;font-size:11px;background:var(--gold);border-color:var(--gold);color:#fff}
   .book-bar .btn:hover{background:#74592f;border-color:#74592f}
   @media(max-width:600px){.book-bar{gap:8px;padding:8px 10px}.book-bar p{font-size:15px;flex-basis:100%;text-align:center}.book-bar .btn{padding:8px 18px;font-size:11px;min-width:136px;justify-content:center}.book-bar .lg{display:none}}
+
+  /* ===== aesthetic max ===== */
+  :root{--ease:cubic-bezier(.2,.7,.3,1)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .arch-orn{display:block;margin:0 auto 12px;color:var(--gold-soft)}
+  .house-head .arch-orn{margin-left:0}
+  /* scroll-in reveal, only when JS is running */
+  html.rv-on .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  html.rv-on .rv.in{opacity:1;transform:none}
+  html.rv-on .rv-d1{transition-delay:.08s}html.rv-on .rv-d2{transition-delay:.16s}html.rv-on .rv-d3{transition-delay:.24s}html.rv-on .rv-d4{transition-delay:.32s}
+  /* faith strip fades at the edges */
+  .faith-band{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+  /* visit card */
+  .visit-info .row{transition:padding-left .3s var(--ease)}
+  .visit-info .row:hover{padding-left:6px}
+  @media (prefers-reduced-motion:reduce){html.rv-on .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -292,6 +309,17 @@
 <script>
 function toggleNav(){var n=document.getElementById('mobile-nav');n.classList.toggle('open');document.body.style.overflow=n.classList.contains('open')?'hidden':'';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var n=document.getElementById('mobile-nav');n.classList.remove('open');document.body.style.overflow='';}});
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('rv-on');
+  var sel=['.sec-head','.house-head','.house-group','.team-card','.visit-info','.visit-map','.story .card','.story-card','.verse blockquote','.verse'];
+  var els=[];sel.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(els.indexOf(e)<0&&!e.closest('.rv')){els.push(e)}})});
+  els.forEach(function(e,i){e.classList.add('rv');var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;if(sib>0&&sib<5)e.classList.add('rv-d'+sib)});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
