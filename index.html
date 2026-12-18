@@ -393,9 +393,24 @@
   .profile-link{display:block;font-family:var(--body);font-size:11px;letter-spacing:.1em;
     text-transform:uppercase;font-weight:700;color:var(--gold);text-decoration:none;margin-top:10px}
   .profile-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* top booking bar, matches the Crowned With Glory page */
+  .book-bar{background:var(--ink);color:#fff;display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(196,168,120,.4)}
+  .book-bar p{margin:0;font-family:var(--display);font-size:19px;letter-spacing:.04em}
+  .book-bar p em{font-style:italic;color:var(--gold-soft)}
+  .book-bar .btn{padding:7px 20px;font-size:11px;background:var(--gold);border-color:var(--gold);color:#fff}
+  .book-bar .btn:hover{background:#74592f;border-color:#74592f}
+  .book-bar .btn.ghost{background:transparent;border-color:rgba(255,255,255,.7)}
+  .book-bar .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  @media(max-width:600px){.book-bar{gap:8px;padding:8px 10px}.book-bar p{font-size:15px;flex-basis:100%;text-align:center}.book-bar .btn{padding:8px 18px;font-size:11px;min-width:136px;justify-content:center}.book-bar .lg{display:none}}
+  /* hero logo in place of the "Welcome to Abide House" heading */
+  .hero-logo{display:block;width:clamp(200px,26vw,300px);height:auto;margin:0 auto}
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
+
+<div class="book-bar"><p>Ready to <em>book</em>?</p><a class="btn" href="#salon"><span class="lg">Abide House </span>Salon</a><a class="btn" href="/barbershop/#barbers"><span class="lg">Crowned With Glory </span>Barbershop</a></div>
 
 <header>
   <div class="wrap nav">
@@ -428,7 +443,7 @@
   <div class="wrap">
     <div class="hero-top">
       <span class="eyebrow reveal d1">German Village · Columbus, OH</span>
-      <h1 class="reveal d2"><span class="the">Welcome to</span>Abide House<span class="loc-line"><a href="https://maps.google.com/?q=681+S+Front+St,+Columbus,+OH+43206" target="_blank" rel="noopener noreferrer"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:5px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>681 S Front St &middot; Columbus, OH 43206</a></span></h1>
+      <h1 class="reveal d2"><span class="vh">Abide House Columbus</span><img class="hero-logo" src="Pictures/web/abide-house-logo-light.png" width="360" height="351" alt="Abide House Salon &amp; Barbershop"><span class="loc-line"><a href="https://maps.google.com/?q=681+S+Front+St,+Columbus,+OH+43206" target="_blank" rel="noopener noreferrer"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:5px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>681 S Front St &middot; Columbus, OH 43206</a></span></h1>
       <p class="lead reveal d3">Built on faith. Rooted in community. Come as you are, abide with us, and leave feeling your best.</p>
       <div class="hero-cta reveal d4">
         <a class="btn btn-gold" href="#team">Our Artists</a>
