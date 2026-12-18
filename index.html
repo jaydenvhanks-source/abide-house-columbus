@@ -398,7 +398,7 @@
   .book-bar{background:var(--ink);color:#fff;display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(196,168,120,.4)}
   .book-bar p{margin:0;font-family:var(--display);font-size:19px;letter-spacing:.04em}
   .book-bar p em{font-style:italic;color:var(--gold-soft)}
-  .book-bar .btn{padding:7px 20px;font-size:11px;background:var(--gold);border-color:var(--gold);color:#fff}
+  .book-bar .btn{gap:.4em;padding:7px 20px;font-size:11px;background:var(--gold);border-color:var(--gold);color:#fff}
   .book-bar .btn:hover{background:#74592f;border-color:#74592f}
   .book-bar .btn.ghost{background:transparent;border-color:rgba(255,255,255,.7)}
   .book-bar .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
@@ -406,6 +406,28 @@
   /* hero logo in place of the "Welcome to Abide House" heading */
   .hero-logo{display:block;width:clamp(200px,26vw,300px);height:auto;margin:0 auto}
   .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ===== aesthetic polish layer ===== */
+  html{scroll-padding-top:96px}
+  ::selection{background:rgba(196,168,120,.35)}
+  .btn{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(42,37,33,.55)}
+  .sec-head h2::after,.house-head h2::after{content:"";display:block;width:44px;height:1px;background:var(--gold-soft);margin:18px auto 0}
+  .house-head h2::after{margin-left:0}
+  .sec-head p,.house-head p{line-height:1.85}
+  .team-card{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s ease,border-color .35s ease}
+  .team-card:hover{transform:translateY(-4px)}
+  .gallery > div,.faith-band-photo{transition:transform .5s cubic-bezier(.2,.7,.3,1),box-shadow .5s ease,filter .5s ease;box-shadow:0 1px 0 rgba(42,37,33,.04)}
+  .gallery > div:hover,.faith-band-photo:hover{transform:scale(1.015);box-shadow:0 22px 40px -26px rgba(42,37,33,.5)}
+  .visit-map{box-shadow:0 26px 50px -34px rgba(42,37,33,.5)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,rgba(234,223,210,0),rgba(234,223,210,.18));pointer-events:none}
+  .hero-logo{filter:drop-shadow(0 6px 22px rgba(0,0,0,.35))}
+  footer .foot-logo img{opacity:.92}
+  @media (prefers-reduced-motion:reduce){.btn:hover,.team-card:hover,.gallery > div:hover,.faith-band-photo:hover{transform:none}}
+  .gallery > div,.faith-band-photo,.visit-map{border-radius:8px}
+  .team-card{box-shadow:0 18px 40px -30px rgba(42,37,33,.45)}
+  .house-group{margin-top:8px}
+  .house-group-label{margin-bottom:22px}
 </style>
 </head>
 <body>

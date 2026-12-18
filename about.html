@@ -126,9 +126,37 @@
   .story-card .slink:hover{text-decoration:underline;text-underline-offset:3px}
   @media(max-width:780px){.story-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.story-grid{grid-template-columns:1fr}}
+
+  /* ===== aesthetic polish layer ===== */
+  html{scroll-padding-top:96px}
+  ::selection{background:rgba(196,168,120,.35)}
+  .btn{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(42,37,33,.55)}
+  .sec-head h2::after,.house-head h2::after{content:"";display:block;width:44px;height:1px;background:var(--gold-soft);margin:18px auto 0}
+  .house-head h2::after{margin-left:0}
+  .sec-head p,.house-head p{line-height:1.85}
+  .team-card{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s ease,border-color .35s ease}
+  .team-card:hover{transform:translateY(-4px)}
+  .gallery > div,.faith-band-photo{transition:transform .5s cubic-bezier(.2,.7,.3,1),box-shadow .5s ease,filter .5s ease;box-shadow:0 1px 0 rgba(42,37,33,.04)}
+  .gallery > div:hover,.faith-band-photo:hover{transform:scale(1.015);box-shadow:0 22px 40px -26px rgba(42,37,33,.5)}
+  .visit-map{box-shadow:0 26px 50px -34px rgba(42,37,33,.5)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,rgba(234,223,210,0),rgba(234,223,210,.18));pointer-events:none}
+  .hero-logo{filter:drop-shadow(0 6px 22px rgba(0,0,0,.35))}
+  footer .foot-logo img{opacity:.92}
+  @media (prefers-reduced-motion:reduce){.btn:hover,.team-card:hover,.gallery > div:hover,.faith-band-photo:hover{transform:none}}
+  footer .foot-logo{display:inline-block;padding:0;margin-bottom:14px}
+  footer .foot-logo img{display:block;width:150px;height:auto}
+  .book-bar{background:var(--ink);color:#fff;display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(196,168,120,.4)}
+  .book-bar p{margin:0;font-family:var(--display);font-size:19px;letter-spacing:.04em}
+  .book-bar p em{font-style:italic;color:var(--gold-soft)}
+  .book-bar .btn{gap:.4em;padding:7px 20px;font-size:11px;background:var(--gold);border-color:var(--gold);color:#fff}
+  .book-bar .btn:hover{background:#74592f;border-color:#74592f}
+  @media(max-width:600px){.book-bar{gap:8px;padding:8px 10px}.book-bar p{font-size:15px;flex-basis:100%;text-align:center}.book-bar .btn{padding:8px 18px;font-size:11px;min-width:136px;justify-content:center}.book-bar .lg{display:none}}
 </style>
 </head>
 <body>
+
+<div class="book-bar"><p>Ready to <em>book</em>?</p><a class="btn" href="index.html#salon"><span class="lg">Abide House </span>Salon</a><a class="btn" href="/barbershop/#barbers"><span class="lg">Crowned With Glory </span>Barbershop</a></div>
 
 <header>
   <div class="wrap nav">
@@ -236,10 +264,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div style="max-width:280px">
-        <a class="brand" href="index.html">
-          <span class="mark" style="color:var(--gold-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-          <span class="nm">Abide <b>House</b></span>
-        </a>
+        <a class="foot-logo" href="index.html" aria-label="Abide House home"><img src="Pictures/web/abide-house-logo-light.png" width="360" height="351" alt="Abide House Salon &amp; Barbershop" loading="lazy"></a>
         <p>A faith-based studio in the heart of German Village, Columbus. A warm home for hair, community, and care.</p>
       </div>
       <div>
