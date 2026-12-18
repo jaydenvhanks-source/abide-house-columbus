@@ -126,9 +126,54 @@
   .story-card .slink:hover{text-decoration:underline;text-underline-offset:3px}
   @media(max-width:780px){.story-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.story-grid{grid-template-columns:1fr}}
+
+  /* ===== aesthetic polish layer ===== */
+  html{scroll-padding-top:96px}
+  ::selection{background:rgba(196,168,120,.35)}
+  .btn{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(42,37,33,.55)}
+  .sec-head h2::after,.house-head h2::after{content:"";display:block;width:44px;height:1px;background:var(--gold-soft);margin:18px auto 0}
+  .house-head h2::after{margin-left:0}
+  .sec-head p,.house-head p{line-height:1.85}
+  .team-card{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s ease,border-color .35s ease}
+  .team-card:hover{transform:translateY(-4px)}
+  .gallery > div,.faith-band-photo{transition:transform .5s cubic-bezier(.2,.7,.3,1),box-shadow .5s ease,filter .5s ease;box-shadow:0 1px 0 rgba(42,37,33,.04)}
+  .gallery > div:hover,.faith-band-photo:hover{transform:scale(1.015);box-shadow:0 22px 40px -26px rgba(42,37,33,.5)}
+  .visit-map{box-shadow:0 26px 50px -34px rgba(42,37,33,.5)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,rgba(234,223,210,0),rgba(234,223,210,.18));pointer-events:none}
+  .hero-logo{filter:drop-shadow(0 6px 22px rgba(0,0,0,.35))}
+  footer .foot-logo img{opacity:.92}
+  @media (prefers-reduced-motion:reduce){.btn:hover,.team-card:hover,.gallery > div:hover,.faith-band-photo:hover{transform:none}}
+  footer .foot-logo{display:inline-block;padding:0;margin-bottom:14px}
+  footer .foot-logo img{display:block;width:150px;height:auto}
+  .book-bar{background:var(--ink);color:#fff;display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(196,168,120,.4)}
+  .book-bar p{margin:0;font-family:var(--display);font-size:19px;letter-spacing:.04em}
+  .book-bar p em{font-style:italic;color:var(--gold-soft)}
+  .book-bar .btn{gap:.4em;padding:7px 20px;font-size:11px;background:var(--gold);border-color:var(--gold);color:#fff}
+  .book-bar .btn:hover{background:#74592f;border-color:#74592f}
+  @media(max-width:600px){.book-bar{gap:8px;padding:8px 10px}.book-bar p{font-size:15px;flex-basis:100%;text-align:center}.book-bar .btn{padding:8px 18px;font-size:11px;min-width:136px;justify-content:center}.book-bar .lg{display:none}}
+
+  /* ===== aesthetic max ===== */
+  :root{--ease:cubic-bezier(.2,.7,.3,1)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .arch-orn{display:block;margin:0 auto 12px;color:var(--gold-soft)}
+  .house-head .arch-orn{margin-left:0}
+  /* scroll-in reveal, only when JS is running */
+  html.rv-on .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  html.rv-on .rv.in{opacity:1;transform:none}
+  html.rv-on .rv-d1{transition-delay:.08s}html.rv-on .rv-d2{transition-delay:.16s}html.rv-on .rv-d3{transition-delay:.24s}html.rv-on .rv-d4{transition-delay:.32s}
+  /* faith strip fades at the edges */
+  .faith-band{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+  /* visit card */
+  .visit-info .row{transition:padding-left .3s var(--ease)}
+  .visit-info .row:hover{padding-left:6px}
+  @media (prefers-reduced-motion:reduce){html.rv-on .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
+
+<div class="book-bar"><p>Ready to <em>book</em>?</p><a class="btn" href="index.html#salon"><span class="lg">Abide House </span>Salon</a><a class="btn" href="/barbershop/#barbers"><span class="lg">Crowned With Glory </span>Barbershop</a></div>
 
 <header>
   <div class="wrap nav">
@@ -236,10 +281,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div style="max-width:280px">
-        <a class="brand" href="index.html">
-          <span class="mark" style="color:var(--gold-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-          <span class="nm">Abide <b>House</b></span>
-        </a>
+        <a class="foot-logo" href="index.html" aria-label="Abide House home"><img src="Pictures/web/abide-house-logo-light.png" width="360" height="351" alt="Abide House Salon &amp; Barbershop" loading="lazy"></a>
         <p>A faith-based studio in the heart of German Village, Columbus. A warm home for hair, community, and care.</p>
       </div>
       <div>
@@ -267,6 +309,17 @@
 <script>
 function toggleNav(){var n=document.getElementById('mobile-nav');n.classList.toggle('open');document.body.style.overflow=n.classList.contains('open')?'hidden':'';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var n=document.getElementById('mobile-nav');n.classList.remove('open');document.body.style.overflow='';}});
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('rv-on');
+  var sel=['.sec-head','.house-head','.house-group','.team-card','.visit-info','.visit-map','.story .card','.story-card','.verse blockquote','.verse'];
+  var els=[];sel.forEach(function(s){document.querySelectorAll(s).forEach(function(e){if(els.indexOf(e)<0&&!e.closest('.rv')){els.push(e)}})});
+  els.forEach(function(e,i){e.classList.add('rv');var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;if(sib>0&&sib<5)e.classList.add('rv-d'+sib)});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
